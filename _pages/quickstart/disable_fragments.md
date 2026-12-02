@@ -56,12 +56,17 @@ bin/console cache:clear --no-warmup
 
 独自のカスタマイズやプラグインで `render_esi()` / `render_hinclude()` を使用している場合、または HTTP キャッシュ（ESI）ゲートウェイと組み合わせて利用している場合は、`enabled: true` のままにしてください。
 
-## あわせて確認していただきたいこと
+## ECCUBE_AUTH_MAGIC について
 
-`ECCUBE_AUTH_MAGIC` が初期値（`<change.me>`）のままになっていないか確認してください。
-インストーラーを使わずに環境を構築した場合などは、初期値のまま運用されていることがあります。
-`ECCUBE_AUTH_MAGIC` には、環境ごとに推測されにくい固有の値を設定してください。
+インストーラーを使わずに環境を構築した場合などは、`ECCUBE_AUTH_MAGIC` が初期値（`<change.me>`）のまま運用されていることがあります。
+fragments（ESI）機能を無効化すれば、`ECCUBE_AUTH_MAGIC` が初期値のままでも `/_fragment` エンドポイントは利用できなくなります。
+既存環境では、まず上記の手順で fragments（ESI）機能を無効化してください。
 
+**Note:** 稼働中の環境で `ECCUBE_AUTH_MAGIC` を変更すると、パスワードのハッシュ化に使われている値が変わるため、すべての会員・管理者のパスワードで認証できなくなります。
+`ECCUBE_AUTH_MAGIC` の変更は、新規構築やサイトのリプレイスのタイミングで行ってください。
+{: .notice--warning}
+
+新規構築時は、`ECCUBE_AUTH_MAGIC` に環境ごとに推測されにくい固有の値を設定してください。
 設定方法は [本番環境での .env ファイル利用](/quickstart/dotenv) を参照してください。
 
 ## 参考
