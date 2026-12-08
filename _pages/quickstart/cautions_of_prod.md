@@ -13,4 +13,5 @@ folder: quickstart
 
 + [パーミッションの設定](/quickstart/permission)
 + [本番環境での .env ファイル利用](/quickstart/dotenv)
++ [fragments（ESI）機能の無効化（4.0〜4.3）](/quickstart/disable_fragments)
 
