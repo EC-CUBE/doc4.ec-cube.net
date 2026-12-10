@@ -103,7 +103,7 @@ EC-CUBE 4.0〜4.3 では、初期設定で Symfony の fragments（ESI）機能�
 新しく登録・変更したパスワードは、`ECCUBE_AUTH_MAGIC` の値に関係なく認証できます。
 
 ただし、4.2 以前からバージョンアップしたサイトでは、バージョンアップ後に一度もログインしていない会員・管理者のパスワードは、`ECCUBE_AUTH_MAGIC` を使った古い方式のまま残っています。
-古い方式のパスワードは、ログインしたときに新しい方式に置き換わります。
+古い方式のパスワードは、ログインしたときに新しい方式に置き換わります（仕組みは [4.2から4.3へのマイグレーション - パスワードのハッシュアルゴリズムの自動更新](/update-42-43#パスワードのハッシュアルゴリズムの自動更新) を参照）。
 値を変更すると、古い方式のまま残っているアカウントはログインできなくなるため、パスワードの再設定が必要になります。
 
 また、4.3 でも値を変更すると次の影響があります。
@@ -130,4 +130,5 @@ bin/console cache:clear --no-warmup
 - [本番環境での注意事項](/quickstart/cautions_of_prod)
 - [fragments（ESI）機能の無効化](/quickstart/disable_fragments)
 - [本番環境での .env ファイル利用](/quickstart/dotenv)
+- [4.2から4.3へのマイグレーション](/update-42-43)
 - [Symfony Documentation - secret](https://symfony.com/doc/current/reference/configuration/framework.html#secret)
