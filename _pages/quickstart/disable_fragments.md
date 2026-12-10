@@ -55,6 +55,63 @@ bin/console cache:clear --no-warmup
 ## 無効化してはいけないケース
 
 独自のカスタマイズやプラグインで `render_esi()` / `render_hinclude()` を使用している場合、または HTTP キャッシュ（ESI）ゲートウェイと組み合わせて利用している場合は、`enabled: true` のままにしてください。
+この場合は、次の「Webサーバー・WAF での遮断」で外部からの `/_fragment` へのアクセスを遮断してください。
+
+## Webサーバー・WAF での遮断
+
+fragments（ESI）機能をすぐに無効化できない場合の暫定対応や、無効化とあわせた多層防御として、Webサーバーや WAF で `/_fragment` へのアクセスを遮断できます。
+
+### 遮断の対象とするパス
+
+次のようなパスも EC-CUBE に届くため、`/_fragment` と完全一致させるのではなく、パスに `/_fragment` を**含む**リクエストを遮断してください。
+
+- `/index.php/_fragment`（`index.php` を経由するパス）
+- `/shop/_fragment` など（サブディレクトリに設置している場合）
+
+### URLエンコードへの注意
+
+Symfony は、パスを URL デコードしてから `/_fragment` かどうかを判定します。
+そのため、`/%5Ffragment`（`_` をエンコード）や `/_%66ragment`（`f` をエンコード）のように、**一部の文字を URL エンコードしたパスでも `/_fragment` として処理されます。**
+
+- **Apache / Nginx**：URL デコードした後のパスでルールを判定するため、以下の設定例でエンコードされたパスも遮断できます。
+- **WAF・CDN・ロードバランサーなど**：受け取った URL の文字列のまま照合する製品では、エンコードされたパスがルールをすり抜けます。URL の正規化（デコード）を行ってから照合する設定になっているか確認してください。
+  - 例：Cloudflare は、既定で有効な「URL 正規化（Normalize incoming URLs）」によりデコードしてから照合します。
+
+### Apache（.htaccess）の設定例
+
+EC-CUBE に同梱されている `.htaccess` の `RewriteEngine On` の直後に、次の2行を追加します。
+
+```apache
+    RewriteEngine On
+
+    # /_fragment へのアクセスを遮断する
+    RewriteCond %{REQUEST_URI} /_fragment
+    RewriteRule ^ - [F]
+```
+
+### Nginx の設定例
+
+`server` ブロックに次の `location` を追加します。
+Nginx の正規表現 `location` は記述順に評価されるため、PHP を処理する `location ~ \.php` などより**前**に記述してください。後ろに記述すると、`/index.php/_fragment` が PHP の `location` で処理されてしまいます。
+
+```nginx
+location ~ /_fragment {
+    return 403;
+}
+```
+
+### 遮断の確認
+
+設定後、次のいずれのパスにアクセスしても 403 Forbidden などのエラーになり、EC-CUBE の画面が表示されないことを確認してください。
+
+```
+https://<ショップのドメイン>/_fragment
+https://<ショップのドメイン>/index.php/_fragment
+https://<ショップのドメイン>/%5Ffragment
+https://<ショップのドメイン>/index.php/%5Ffragment
+```
+
+あわせて、トップページや商品一覧など通常の画面が今までどおり表示されることも確認してください。
 
 ## ECCUBE_AUTH_MAGIC について
 
@@ -73,3 +130,4 @@ fragments（ESI）機能を無効化すれば、`ECCUBE_AUTH_MAGIC` が初期値
 
 - [EC-CUBE/ec-cube#7071 fix: ESI/fragments を既定で無効化する](https://github.com/EC-CUBE/ec-cube/pull/7071)
 - [Symfony Documentation - Working with Edge Side Includes](https://symfony.com/doc/current/http_cache/esi.html)
+- [Cloudflare Docs - URL normalization](https://developers.cloudflare.com/rules/normalization/)
