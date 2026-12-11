@@ -65,7 +65,8 @@ description: EC-CUBE 4 の本番公開前や保守の引き継ぎ時に確認す
   → 本体のバージョンアップ手順：[4.3](/update43x)・[4.2](/update42x)・[4.1](/update41x)・[4.0](/update)
 - [ ] EC-CUBE の脆弱性情報を確認できるようにしているか
   → [EC-CUBE脆弱性リスト](https://www.ec-cube.net/info/weakness/)
-- [ ] 【要変更：登録先の名称】にサイトの所有者を登録し、脆弱性が見つかったときの連絡を受け取れるようにしているか
+- [ ] サイトの所有者登録をして、脆弱性が見つかったときの連絡を受け取れるようにしているか
+  → [所有者登録（EC-CUBE セキュリティチェック）](https://www.ec-cube.net/lp/security-check/)
 - [ ] サイトで脆弱性を見つけたときの連絡先を把握しているか
   → [脆弱性の報告方法](/penetration-testing/improvement#脆弱性の報告方法)
 - [ ] Webサーバーのアクセスログと EC-CUBE のログ（`var/log/`）を、不正アクセスを調査できる期間残しているか
