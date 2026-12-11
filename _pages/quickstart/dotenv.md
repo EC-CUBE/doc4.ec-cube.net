@@ -24,12 +24,14 @@ SetEnv APP_ENV prod
 SetEnv APP_DEBUG 0
 SetEnv DATABASE_URL pgsql://dbuser:password@127.0.0.1/cube4_dev
 SetEnv DATABASE_SERVER_VERSION 10.5
-SetEnv ECCUBE_AUTH_MAGIC 8PPlCHZVdH5vbMkIUKeuTeDHycQQMuaB
+SetEnv ECCUBE_AUTH_MAGIC <サイト固有のランダムな文字列>
 SetEnv ECCUBE_ADMIN_ALLOW_HOSTS []
 SetEnv ECCUBE_FORCE_SSL false
 SetEnv ECCUBE_ADMIN_ROUTE admin
 SetEnv ECCUBE_COOKIE_PATH /
 ```
+
+`ECCUBE_AUTH_MAGIC` には、インストール時に生成された値をそのまま設定してください。上記の設定例の値を使わないでください。詳しくは [ECCUBE_AUTH_MAGIC の設定](/quickstart/auth_magic) を参照してください。
 
 [参考: Apache HTTP サーバ バージョン 2.4 - SetEnv ディレクティブ](https://httpd.apache.org/docs/2.4/ja/mod/mod_env.html#setenv){:target="_blank"}
 
@@ -54,7 +56,7 @@ export APP_ENV="prod"
 export APP_DEBUG="0"
 export DATABASE_URL="pgsql://dbuser:password@127.0.0.1/cube4_dev"
 export DATABASE_SERVER_VERSION="10.5"
-export ECCUBE_AUTH_MAGIC="8PPlCHZVdH5vbMkIUKeuTeDHycQQMuaB"
+export ECCUBE_AUTH_MAGIC="<サイト固有のランダムな文字列>"
 export ECCUBE_ADMIN_ALLOW_HOSTS="[]"
 export ECCUBE_FORCE_SSL="false"
 export ECCUBE_ADMIN_ROUTE="admin"
