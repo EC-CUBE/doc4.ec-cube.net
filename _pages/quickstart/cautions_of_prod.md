@@ -36,10 +36,12 @@ description: EC-CUBE 4 の本番公開前や保守の引き継ぎ時に確認す
 
 ## 2. ファイルの書き込み権限
 
-- [ ] Webサーバーから書き込める場所を、`var/`・`html/`・`app/PluginData/`（使うプラグインがある場合）など、動作に必要な場所だけに絞っているか
-  ※ `app/Plugin/`・`app/proxy/`・`app/template/`・`src/`・`vendor/`・`.env`・`.htaccess`・`composer.json`・`composer.lock` などに、Webサーバーの書き込み権限が付いていないかを確認します。
+- [ ] ファイルの所有者を SSH/FTP ユーザーにし、Webサーバーから書き込める場所を `var/`・`html/upload/`・`app/PluginData/`（使うプラグインがある場合）だけに絞っているか
+  ※ EC-CUBE のルートディレクトリ・`app/`・`src/`・`vendor/`・`html/`（`html/upload/` を除く）・`.env`・`.htaccess`・`composer.json`・`composer.lock` などに、Webサーバーの書き込み権限が付いていないかを確認します。
   → [本番環境でのパーミッション設定](/quickstart/permission#本番環境でのパーミッション設定)
-- [ ] プラグインのインストール・テンプレートの変更・本体の更新のために一時的に書き込み権限を付けた場合、作業後に元に戻しているか
+- [ ] ファイルの所有者を分けられない共有レンタルサーバーなどでは、`ECCUBE_RESTRICT_FILE_UPLOAD=1` に設定しているか（4.2 以降）
+  → [共有レンタルサーバーなどの場合](/quickstart/permission#共有レンタルサーバーなどの場合)
+- [ ] プラグインのインストール・テンプレートの変更・本体の更新のために、一時的に書き込み権限を付けたり `ECCUBE_RESTRICT_FILE_UPLOAD=0` にしたりした場合、作業後に元に戻しているか
 
 ## 3. 外部に公開してはいけないファイル
 
