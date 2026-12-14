@@ -119,12 +119,12 @@ https://<ショップのドメイン>/index.php/%5Ffragment
 fragments（ESI）機能を無効化すれば、`ECCUBE_AUTH_MAGIC` が初期値のままでも `/_fragment` エンドポイントは利用できなくなります。
 既存環境では、まず上記の手順で fragments（ESI）機能を無効化してください。
 
-**Note:** 稼働中の環境で `ECCUBE_AUTH_MAGIC` を変更すると、パスワードのハッシュ化に使われている値が変わるため、すべての会員・管理者のパスワードで認証できなくなります。
+**Note:** 稼働中の環境で `ECCUBE_AUTH_MAGIC` を変更すると、パスワードのハッシュ化に使われている値が変わるため、会員・管理者がログインできなくなることがあります（4.0〜4.2 ではすべての会員・管理者）。
 `ECCUBE_AUTH_MAGIC` の変更は、新規構築やサイトのリプレイスのタイミングで行ってください。
 {: .notice--warning}
 
 新規構築時は、`ECCUBE_AUTH_MAGIC` に環境ごとに推測されにくい固有の値を設定してください。
-設定方法は [本番環境での .env ファイル利用](/quickstart/dotenv) を参照してください。
+詳しくは [ECCUBE_AUTH_MAGIC の設定](/quickstart/auth_magic) を参照してください。
 
 ## 参考
 

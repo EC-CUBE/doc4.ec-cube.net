@@ -15,7 +15,7 @@ permalink: /penetration-testing/improvement
 
 ## 脆弱性の報告方法
 
-[IPA 情報処理推進機構による脆弱性関連情報の届出受付窓口](https://www.ipa.go.jp/security/vuln/report/){:target="_blank"} または、 株式会社イーシーキューブ(support@ec-cube.net) までご連絡ください。
+[IPA 情報処理推進機構による脆弱性関連情報の届出受付窓口](https://www.ipa.go.jp/security/vuln/report/){:target="_blank"} または、 [株式会社イーシーキューブのお問い合わせフォーム](https://www.ec-cube.net/contact/){:target="_blank"} からご連絡ください。
 
 ## EC-CUBE本体への反映
 
