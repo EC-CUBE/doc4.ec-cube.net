@@ -72,6 +72,8 @@ description: EC-CUBE 4 の本番公開前や保守の引き継ぎ時に確認す
 - [ ] サイトで脆弱性を見つけたときの連絡先を把握しているか
   → [脆弱性の報告方法](/penetration-testing/improvement#脆弱性の報告方法)
 - [ ] Webサーバーのアクセスログと EC-CUBE のログ（`var/log/`）を、不正アクセスを調査できる期間残しているか
+- [ ] 不正アクセスが疑われる場合の対処の流れと、運営者・サーバー会社・決済代行会社などの連絡先を把握しているか
+  → [不正アクセスが疑われる場合の対処](/quickstart/incident_response)
 - [ ] セキュリティチェックプラグインで、設定に問題がないか確認しているか
   → [セキュリティチェックプラグイン（オーナーズストア）](https://www.ec-cube.net/products/detail.php?product_id=2402)
 
