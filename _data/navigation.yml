@@ -23,6 +23,9 @@ docs:
       - title: ECCUBE_AUTH_MAGIC の設定
         url: /quickstart/auth_magic
         output: web, pdf
+      - title: 不正アクセスが疑われる場合の対処
+        url: /quickstart/incident_response
+        output: web, pdf
 
   - title: 初学者向け情報
     output: web, pdf
